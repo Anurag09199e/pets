@@ -1,0 +1,4 @@
+{
+  "extends": "@petworld/config/tsconfig/expo.json",
+  "include": ["**/*.ts", "**/*.tsx", "nativewind-env.d.ts"]
+}

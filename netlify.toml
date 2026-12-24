@@ -1,0 +1,47 @@
+# =============================================================================
+# PetWorld Monorepo - Netlify Configuration (Customer Web App: apps/web)
+# Framework: React 19 + Vite 8 + TypeScript + Tailwind CSS v4 (SPA)
+# Note: apps/mobile (Expo), apps/api (Express), apps/admin, and apps/seller
+#       are excluded from this deployment.
+# =============================================================================
+
+[build]
+  # Keep base at repo root so pnpm workspaces & packages/* resolve properly.
+  command = "pnpm run build:web"
+  publish = "apps/web/dist"
+  # Skip Netlify rebuilds when only mobile, API, admin, seller, or docs change.
+  # Exit 0 = skip build, Exit 1 = run build.
+  ignore = "git diff --quiet $CACHED_COMMIT_REF $COMMIT_REF -- apps/web packages package.json pnpm-lock.yaml pnpm-workspace.yaml turbo.json netlify.toml"
+
+[build.environment]
+  NODE_VERSION = "22"
+
+# Note: Set VITE_API_URL in Netlify Dashboard -> Site configuration -> Environment variables
+# Example: VITE_API_URL=https://petworld-api.onrender.com/api/v1
+
+# SPA client-side routing fallback (required for Vite History API routes)
+[[redirects]]
+  from = "/*"
+  to = "/index.html"
+  status = 200
+
+# Baseline security headers
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Frame-Options = "DENY"
+    X-Content-Type-Options = "nosniff"
+    Referrer-Policy = "strict-origin-when-cross-origin"
+    Permissions-Policy = "camera=(), microphone=(), geolocation=()"
+
+# Long-term immutable caching for Vite hashed bundles
+[[headers]]
+  for = "/assets/*"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
+
+# Caching for static pet & product images
+[[headers]]
+  for = "/images/*"
+  [headers.values]
+    Cache-Control = "public, max-age=86400"

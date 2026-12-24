@@ -1,0 +1,7 @@
+{
+  "name": "@petworld/config",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Shared TypeScript configurations for PetWorld",
+  "files": ["tsconfig"]
+}

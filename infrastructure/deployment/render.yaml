@@ -1,0 +1,36 @@
+# Render Blueprint for PetWorld Backend API (apps/api)
+# Docs: https://render.com/docs/blueprint-spec
+# All secret values are marked sync: false and must be entered in Render Dashboard.
+
+services:
+  - type: web
+    name: petworld-api
+    runtime: node
+    plan: free
+    region: singapore
+    healthCheckPath: /api/v1/health
+    buildCommand: corepack enable && pnpm install --frozen-lockfile && pnpm run build:api
+    startCommand: pnpm --filter @petworld/api start
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: NODE_VERSION
+        value: "22"
+      - key: APP_VERSION
+        value: "0.1.0"
+      - key: MONGODB_URI
+        sync: false
+      - key: CORS_ORIGINS
+        sync: false
+      - key: JWT_ACCESS_SECRET
+        sync: false
+      - key: JWT_REFRESH_SECRET
+        sync: false
+      - key: JWT_ACCESS_EXPIRES_IN
+        value: 15m
+      - key: JWT_REFRESH_EXPIRES_IN
+        value: 7d
+      - key: RATE_LIMIT_WINDOW_MS
+        value: "900000"
+      - key: RATE_LIMIT_MAX_REQUESTS
+        value: "100"

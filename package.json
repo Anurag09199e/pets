@@ -1,0 +1,32 @@
+{
+  "name": "petworld",
+  "version": "0.1.0",
+  "private": true,
+  "description": "PetWorld - Multi-vendor animal marketplace monorepo",
+  "packageManager": "pnpm@12.25.1",
+  "engines": {
+    "node": ">=20.19.0",
+    "pnpm": ">=9.0.0"
+  },
+  "scripts": {
+    "dev": "turbo run dev",
+    "dev:api": "turbo run dev --filter=@petworld/api",
+    "dev:web": "turbo run dev --filter=@petworld/web",
+    "dev:admin": "turbo run dev --filter=@petworld/admin",
+    "dev:seller": "turbo run dev --filter=@petworld/seller",
+    "dev:mobile": "turbo run dev --filter=@petworld/mobile",
+    "build": "turbo run build",
+    "build:api": "turbo run build --filter=@petworld/api",
+    "build:web": "turbo run build --filter=@petworld/web",
+    "build:admin": "turbo run build --filter=@petworld/admin",
+    "build:seller": "turbo run build --filter=@petworld/seller",
+    "build:packages": "turbo run build --filter=./packages/*",
+    "typecheck": "turbo run typecheck",
+    "lint": "turbo run lint",
+    "clean": "turbo run clean"
+  },
+  "devDependencies": {
+    "turbo": "^2.11.17",
+    "typescript": "~5.9.3"
+  }
+}

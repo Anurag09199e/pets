@@ -1,0 +1,51 @@
+@theme {
+  /* HUFT-inspired PetWorld brand tokens (mapped cleanly across existing semantic classes) */
+  --color-pw-teal: #1F1D1B;
+  --color-pw-teal-dark: #12100F;
+  --color-pw-teal-mid: #36322E;
+  --color-pw-cyan: #F16222;
+  --color-pw-cyan-light: #FF7D45;
+  --color-pw-sky: #FBCFA5;
+  --color-pw-sky-light: #FFF2E8;
+  --color-pw-steel: #C95A27;
+  --color-pw-app: #FFFBF8;
+  --color-pw-subtle: #F8F2EC;
+  --color-pw-border: #EFE7E1;
+  --color-pw-rating: #F59E0B;
+  --color-pw-peach: #FFF1E6;
+  --color-pw-rose: #FDECEF;
+  --color-pw-cream: #FFF8DC;
+  --color-pw-mint: #ECF7EF;
+  --color-pw-apricot: #FFE8D9;
+  --color-pw-ice: #FFF4EC;
+  --color-pw-lavender: #F6EFF8;
+  --color-pw-forest: #1F7A4D;
+  --font-sans: 'Plus Jakarta Sans', ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-display: 'Nunito', 'Plus Jakarta Sans', ui-sans-serif, system-ui, sans-serif;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    color: #3B3632;
+    background-color: #FFFFFF;
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  h1, h2, h3, h4 {
+    font-family: var(--font-display);
+  }
+
+  body {
+    overflow-x: hidden;
+  }
+}
+
+.pw-no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.pw-no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}

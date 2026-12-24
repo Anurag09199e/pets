@@ -1,0 +1,20 @@
+{
+  "expo": {
+    "name": "PetWorld",
+    "slug": "petworld",
+    "version": "0.1.0",
+    "orientation": "portrait",
+    "userInterfaceStyle": "light",
+    "newArchEnabled": true,
+    "ios": {
+      "supportsTablet": true,
+      "bundleIdentifier": "com.petworld.app"
+    },
+    "android": {
+      "package": "com.petworld.app"
+    },
+    "web": {
+      "bundler": "metro"
+    }
+  }
+}

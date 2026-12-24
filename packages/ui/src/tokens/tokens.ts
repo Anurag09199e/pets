@@ -1,0 +1,51 @@
+export const petworldTokens = {
+  colors: {
+    brand: {
+      teal: '#1F1D1B',
+      tealDark: '#12100F',
+      tealMid: '#36322E',
+      cyan: '#F16222',
+      cyanLight: '#FF7D45',
+      sky: '#FBCFA5',
+      skyLight: '#FFF2E8',
+      steel: '#C95A27',
+    },
+    surface: {
+      white: '#FFFFFF',
+      app: '#FFFBF8',
+      subtle: '#F8F2EC',
+      border: '#EFE7E1',
+      borderStrong: '#E2D4C8',
+    },
+    text: {
+      primary: '#1F1D1B',
+      body: '#3B3632',
+      muted: '#736B64',
+      subtle: '#9C9289',
+    },
+    pastel: {
+      peach: '#FFF1E6',
+      sky: '#EEF6FB',
+      rose: '#FDECEF',
+      cream: '#FFF8DC',
+      mint: '#ECF7EF',
+      apricot: '#FFE8D9',
+      ice: '#F9F3EC',
+      lavender: '#F6EFF8',
+      bannerYellow: '#FFF3CC',
+      bannerAqua: '#FFF1E6',
+      bannerBlue: '#ECF7EF',
+      bannerPink: '#FDECEF',
+    },
+    rating: '#F59E0B',
+  },
+  radius: {
+    card: '18px',
+    banner: '24px',
+    pill: '9999px',
+  },
+  shadow: {
+    card: '0 2px 12px rgba(31, 29, 27, 0.05)',
+    cardHover: '0 12px 30px rgba(241, 98, 34, 0.12)',
+  },
+} as const;
